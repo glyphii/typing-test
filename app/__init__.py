@@ -8,7 +8,7 @@ from .main.routes import main_bp
 from .models import load_user
 
 def create_app():
-    load_dotenv
+    load_dotenv()
 
     app = Flask(__name__, template_folder="templates", static_folder="static")
 
