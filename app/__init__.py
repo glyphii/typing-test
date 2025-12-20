@@ -1,4 +1,5 @@
 import os
+from app import app
 from flask import Flask
 from dotenv import load_dotenv
 
@@ -8,7 +9,7 @@ from .main.routes import main_bp
 from .models import load_user
 
 def create_app():
-    load_dotenv
+    load_dotenv()
 
     app = Flask(__name__, template_folder="templates", static_folder="static")
 
@@ -20,11 +21,16 @@ def create_app():
     app.config["GOOGLE_CLIENT_ID"] = os.getenv("GOOGLE_CLIENT_ID")
     app.config["GOOGLE_CLIENT_SECRET"] = os.getenv("GOOGLE_CLIENT_SECRET")
 
+    app.config.update(
+        SESSION_COOKIE_SECURE=True,
+        SESSION_COOKIE_SAMESITE="None",
+    )
+
     mongo.init_app(app)
     login_manager.init_app(app)
     oauth.init_app(app)
     login_manager.login_view = "auth.login"
-
+    
     #oauth
     oauth.register(
         name="google",
