@@ -14,7 +14,7 @@ def create_app():
 
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev")
     app.config["MONGO_URI"] = os.getenv(
-        "MONGO_URI", "mongodb+srv://faustina_db_user:c0v3cEkrSxds9oqL@cluster0.tn5yydl.mongodb.net/finalCMSC388J?appName=Cluster0"
+        "MONGO_URI", "mongodb://localhost:27017/finalCMSC388J"
     )
 
     app.config["GOOGLE_CLIENT_ID"] = os.getenv("GOOGLE_CLIENT_ID")
